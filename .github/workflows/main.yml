@@ -1,0 +1,33 @@
+name: AI Dev Bot
+
+on:
+  schedule:
+    - cron: "0 3 * * *"  # daily (8:30 AM IST)
+  workflow_dispatch:
+
+jobs:
+  ai-dev:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install deps
+        run: npm install
+
+      - name: Run AI Script
+        run: node scripts/ai-dev.js
+
+      - name: Commit changes
+        run: |
+          git config --global user.name "pui-bot"
+          git config --global user.email "bot@pui.dev"
+          git add .
+          git commit -m "AI: daily improvements"
+          git push
